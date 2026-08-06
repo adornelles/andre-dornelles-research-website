@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://andre-dornelles-research.azdornelles.chatgpt.site"),
   title: {
     default: "André Zuanazzi Dornelles, PhD",
     template: "%s | André Zuanazzi Dornelles",
@@ -15,13 +16,20 @@ export const metadata: Metadata = {
     title: "André Zuanazzi Dornelles, PhD",
     description:
       "Data science and AI for complex systems and decisions under uncertainty.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "André Zuanazzi Dornelles — Making complex systems legible for action." }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "André Zuanazzi Dornelles, PhD",
     description:
       "Data science and AI for complex systems and decisions under uncertainty.",
+    images: ["/og.png"],
   },
+};
+
+export const viewport = {
+  themeColor: "#020405",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -78,7 +78,7 @@ export default function Home() {
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="André Dornelles, home">
           <span>AZD</span>
-          <small>Research portfolio</small>
+          <small>Systems research</small>
         </a>
         <nav aria-label="Primary navigation">
           <a href="#about">About</a>
@@ -98,7 +98,7 @@ export default function Home() {
             <span className="node node-d" />
           </div>
           <div className="eyebrow">
-            <span /> Data Science · Artificial Intelligence · Systemic Risk
+            <span /> Data Science · AI · Systemic Risk · Decision Support
           </div>
           <h1 id="hero-title">
             Making complex systems
@@ -132,7 +132,7 @@ export default function Home() {
           </div>
           <div>
             <span>Current focus</span>
-            <strong>AI, genomics & personalised health</strong>
+            <strong>AI, genomics & therapeutic decision support</strong>
           </div>
           <div>
             <span>Research mode</span>
@@ -176,7 +176,7 @@ export default function Home() {
         <section className="section research" id="research" aria-labelledby="research-title">
           <div className="section-heading-row">
             <div className="section-label">02 — Research domains</div>
-            <h2 id="research-title">One analytical lens. Multiple systems.</h2>
+            <h2 id="research-title">Interdependent systems. Decision-ready evidence.</h2>
           </div>
           <div className="domain-grid">
             {researchDomains.map((domain) => (
