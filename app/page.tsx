@@ -75,55 +75,34 @@ export default function Home() {
         Skip to main content
       </a>
 
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="André Dornelles, home">
-          <span>AZD</span>
-          <small>Systems research</small>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#research">Research</a>
-          <a href="#experience">Experience</a>
-          <a href="#publications">Publications</a>
-          <a className="nav-contact" href="#contact">Contact</a>
-        </nav>
-      </header>
-
       <main id="main-content">
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-network" aria-hidden="true">
-            <span className="node node-a" />
-            <span className="node node-b" />
-            <span className="node node-c" />
-            <span className="node node-d" />
-          </div>
-          <div className="eyebrow">
-            <span /> Data Science · AI · Systemic Risk · Decision Support
-          </div>
-          <h1 id="hero-title">
-            Making complex systems
-            <em> legible for action.</em>
-          </h1>
-          <div className="hero-bottom">
-            <p className="hero-intro">
-              I’m <strong>André Zuanazzi Dornelles</strong>, a researcher using data
-              science and AI to understand interdependencies, uncertainty, and
-              non-linear risk — and to turn that evidence into better decisions.
-            </p>
-            <div className="hero-actions" aria-label="Profile links">
-              <a className="button button-primary" href="#research">
-                Explore my research <span aria-hidden="true">↘</span>
-              </a>
-              <a
-                className="text-link"
-                href="/Andre-Zuanazzi-Dornelles-CV-2026.pdf"
-                download
-              >
-                Download CV <span aria-hidden="true">↓</span>
-              </a>
+          <div className="hero-copy">
+            <p className="hero-name">André Zuanazzi Dornelles, PhD</p>
+            <div className="eyebrow">
+              Data Science · AI · Systemic Risk
             </div>
+            <span className="hero-rule" aria-hidden="true" />
+            <h1 id="hero-title">
+              Making complex<br />
+              systems legible<br />
+              for action<span>.</span>
+            </h1>
           </div>
         </section>
+
+        <nav className="section-nav" aria-label="Primary navigation">
+          <a className="section-nav-mark" href="#top" aria-label="André Dornelles, home">AZD</a>
+          <div>
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#experience">Experience</a>
+            <a href="#publications">Publications</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <a href="/Andre-Zuanazzi-Dornelles-CV-2026.pdf" download>CV ↓</a>
+          </div>
+        </nav>
 
         <section className="profile-strip" aria-label="Profile summary">
           <div>
