@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "André Zuanazzi Dornelles, PhD | Data Science & AI Researcher",
@@ -96,6 +97,7 @@ export default function Home() {
           <div>
             <a href="#about">About</a>
             <a href="#research">Research</a>
+            <Link href="/work/food-systems-transformation-archetypes">Work</Link>
             <a href="#experience">Experience</a>
             <a href="#publications">Publications</a>
             <a href="#education">Education</a>
@@ -168,8 +170,37 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section featured-work" id="work" aria-labelledby="work-title">
+          <div className="featured-work-intro">
+            <div className="section-label">03 — Featured work</div>
+            <p>Evidence of practice</p>
+          </div>
+          <article className="case-card">
+            <div className="case-card-main">
+              <p className="case-kicker">Food systems · Longitudinal data · R</p>
+              <h2 id="work-title">
+                From 161 National Food Systems to Three Transformation Archetypes
+              </h2>
+              <p className="case-summary">
+                A data-driven case in harmonising longitudinal indicators,
+                validating clustering choices, and making systemic change
+                interpretable and publicly auditable.
+              </p>
+              <Link className="case-cta" href="/work/food-systems-transformation-archetypes">
+                View the case <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="case-evidence" aria-label="Case evidence summary">
+              <div><strong>161</strong><span>countries</span></div>
+              <div><strong>21</strong><span>years · 1995–2015</span></div>
+              <div><strong>12</strong><span>public or official databases</span></div>
+              <div><strong>36</strong><span>metrics acquired</span></div>
+            </div>
+          </article>
+        </section>
+
         <section className="section methods" id="methods" aria-labelledby="methods-title">
-          <div className="section-label section-label-light">03 — Methods & toolkit</div>
+          <div className="section-label section-label-light">04 — Methods & toolkit</div>
           <div className="methods-layout">
             <div>
               <h2 id="methods-title">From explanation to decision support.</h2>
@@ -210,7 +241,7 @@ export default function Home() {
 
         <section className="section experience" id="experience" aria-labelledby="experience-title">
           <div className="section-heading-row">
-            <div className="section-label">04 — Research experience</div>
+            <div className="section-label">05 — Research experience</div>
             <h2 id="experience-title">Current and previous roles</h2>
           </div>
 
@@ -229,8 +260,23 @@ export default function Home() {
                 </p>
               </div>
             </article>
-            <article className="role role-featured">
-              <div className="role-date">Jan 2022 — Present</div>
+          </div>
+
+          <div className="experience-group previous-roles">
+            <div className="group-title">Previous</div>
+            <article className="role">
+              <div className="role-date">2023</div>
+              <div className="role-main">
+                <h3>Postdoctoral Research Associate</h3>
+                <p className="institution">University of Reading · INCAF project</p>
+                <p>
+                  Nature-climate scenarios and analytics for financial decision-making
+                  under uncertainty.
+                </p>
+              </div>
+            </article>
+            <article className="role">
+              <div className="role-date">2021 — 2022</div>
               <div className="role-main">
                 <h3>Postdoctoral Research Associate</h3>
                 <p className="institution">University of Reading · EMPOWER project</p>
@@ -241,10 +287,6 @@ export default function Home() {
                 </p>
               </div>
             </article>
-          </div>
-
-          <div className="experience-group previous-roles">
-            <div className="group-title">Previous</div>
             <article className="role">
               <div className="role-date">Oct — Dec 2021</div>
               <div className="role-main">
@@ -282,7 +324,7 @@ export default function Home() {
 
         <section className="section publications" id="publications" aria-labelledby="publications-title">
           <div className="section-heading-row">
-            <div className="section-label">05 — Selected publications</div>
+            <div className="section-label">06 — Selected publications</div>
             <h2 id="publications-title">Research across systems and scales</h2>
           </div>
           <div className="publication-list">
@@ -309,7 +351,7 @@ export default function Home() {
 
         <section className="section credentials" id="education" aria-labelledby="education-title">
           <div className="education-column">
-            <div className="section-label">06 — Education</div>
+            <div className="section-label">07 — Education</div>
             <h2 id="education-title">Academic formation</h2>
             <div className="credential-list">
               <article>
@@ -342,7 +384,7 @@ export default function Home() {
           </div>
 
           <div className="service-column" aria-labelledby="service-title">
-            <div className="section-label">07 — Professional service</div>
+            <div className="section-label">08 — Professional service</div>
             <h2 id="service-title">Academic community</h2>
             <div className="service-list">
               <article>
@@ -373,7 +415,7 @@ export default function Home() {
 
         <section className="contact" id="contact" aria-labelledby="contact-title">
           <div className="contact-orbit" aria-hidden="true"><span /></div>
-          <div className="section-label section-label-light">08 — Contact</div>
+          <div className="section-label section-label-light">09 — Contact</div>
           <div className="contact-layout">
             <h2 id="contact-title">Let’s make uncertainty more actionable.</h2>
             <div className="contact-copy">
