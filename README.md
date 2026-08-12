@@ -1,100 +1,122 @@
-# vinext-starter
+# André Dornelles Research Website
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+The source for André Zuanazzi Dornelles's public research portfolio. The site
+positions his work across data science, AI, systemic risk, transdisciplinary
+research, and decision support under uncertainty.
 
-## Prerequisites
+The current implementation is a fully static Next.js website. It has no
+database, authentication requirement, analytics tracker, or application
+backend. The generated `out/` directory can be served by any static host.
 
-- Node.js `>=22.13.0`
+## Public routes
 
-## Quick Start
+- `/` — profile, research domains, featured work, methods, experience,
+  publications, education, professional service, contact, and CV download.
+- `/work/food-systems-transformation-archetypes/` — an auditable case study of
+  the published food-systems transformation archetypes research.
+- `/robots.txt` and `/sitemap.xml` — generated discovery metadata.
+- `/404.html` — static not-found page.
+
+## Architecture
+
+- TypeScript and React 19
+- Next.js App Router with `output: "export"`
+- Static assets in `public/`
+- Source-level content-boundary tests plus exported-site route/link tests
+- No runtime environment variables; `NEXT_PUBLIC_SITE_URL` is used only at
+  build time to generate canonical URLs, Open Graph URLs, robots, and sitemap
+
+The historical `.openai/hosting.json` file is retained solely to identify the
+legacy ChatGPT Sites deployment. It is not imported by the build and is not the
+canonical deployment configuration.
+
+## Requirements
+
+- Node.js 22.13.0 or newer
+- npm, using the committed `package-lock.json`
+
+## Install and run
 
 ```bash
-npm install
+npm ci
+copy .env.example .env.local
 npm run dev
+```
+
+On macOS or Linux, replace `copy` with `cp`. Set `NEXT_PUBLIC_SITE_URL` to the
+URL being built. For local development, omitting it uses
+`http://localhost:3000`.
+
+## Validate and build
+
+```bash
+npm run lint
+npm run test:content
 npm run build
+node --test tests
 ```
 
-This starter does not use `wrangler.jsonc`.
+Or run the full sequence:
 
-## Included Shape
-
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.
-
-The user ID is stable for the same user on the same Site and different across Sites. Email and name are intended for display or contact purposes.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get("oai-authenticated-user-id");
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```bash
+npm run check
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+The static export is written to `out/`. Preview that exact output locally with:
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+```bash
+npm run preview
+```
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+## Deployment
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+Any static host can publish `out/`. A deployment must:
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+1. install with `npm ci`;
+2. set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin;
+3. run `npm run build`;
+4. publish the contents of `out/`;
+5. verify `/`, the Work route, the CV, `robots.txt`, `sitemap.xml`, and an
+   unknown route without authentication.
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+Provider-specific instructions and rollback checks are in
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
-## Useful Commands
+## Content integrity
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+The Work case intentionally distinguishes individual and shared contributions.
+It records 36 acquired metrics while identifying five structural metrics as
+clustering inputs. It does not claim causal effects, turnkey reproducibility,
+AI or LLM use in the historical study, measured policy impact, or sole ownership
+of shared methodology and analysis.
 
-## Learn More
+Primary references:
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+- [Open-access article](https://doi.org/10.1007/s11625-022-01102-5)
+- [Scientific repository](https://github.com/adornelles/FoodSystemsTransformationArchetypes)
+
+## Licensing
+
+- Source code: [MIT](LICENSE).
+- Original website prose: CC BY 4.0, subject to the exclusions and attribution
+  terms in [CONTENT-LICENSE.md](CONTENT-LICENSE.md).
+- The CV, personal material, website artwork, scientific publications, data,
+  figures, third-party logos, and linked repository material are not
+  automatically licensed by those grants.
+
+Dependencies retain their own licences.
+
+## Known limitations
+
+- The portfolio currently has one detailed Work case.
+- The social image and hero artwork do not yet carry a separate reuse licence.
+- External-link availability is checked during release validation rather than
+  made a blocking unit test, to avoid failures caused by third-party downtime.
+- Final canonical metadata depends on setting `NEXT_PUBLIC_SITE_URL` correctly
+  in the deployment environment.
+
+## Legacy deployment
+
+The OpenAI Sites version remains a temporary, separately hosted prototype. Do
+not delete or restrict it until an independent production deployment, domain,
+anonymous-access test, and rollback record have all been verified.

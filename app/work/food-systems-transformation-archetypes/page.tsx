@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: "Food Systems Transformation Archetypes — Work",
   description:
     "An auditable case study in harmonising longitudinal indicators, validating clustering choices, and interpreting systemic change across 161 national food systems.",
+  alternates: { canonical: "/work/food-systems-transformation-archetypes/" },
+  openGraph: {
+    type: "article",
+    url: "/work/food-systems-transformation-archetypes/",
+    title: "Food Systems Transformation Archetypes — Work",
+    description:
+      "An auditable case study in longitudinal indicators, clustering choices, and systemic change across 161 national food systems.",
+    images: ["/og.png"],
+  },
 };
 
 const paperUrl = "https://doi.org/10.1007/s11625-022-01102-5";

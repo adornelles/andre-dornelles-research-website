@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 :root {
   --ink: #f1f6f5;
   --ink-soft: #a8b6b7;
@@ -230,6 +228,25 @@ p { line-height: 1.65; }
 footer { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem clamp(1.25rem, 5vw, 5.5rem); color: rgba(255,255,255,.7); background: #010303; font-size: .72rem; }
 footer p { margin: 0; }
 footer a { color: var(--aqua); }
+
+.not-found {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: clamp(2rem, 7vw, 7rem);
+  background: var(--paper);
+}
+.not-found h1 {
+  max-width: 900px;
+  margin: 1.5rem 0 1rem;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -.05em;
+  line-height: .95;
+}
+.not-found p:not(.section-label) { max-width: 40rem; color: var(--ink-soft); }
+.not-found .button { width: fit-content; margin-top: 1.5rem; }
 
 /* Work case */
 .case-nav {
