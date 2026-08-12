@@ -26,12 +26,12 @@ static host does not require rewriting the application.
 - Build-time base path: `/andre-dornelles-research-website`
 - Workflow prepared locally: `.github/workflows/pages.yml`
 - Workflow action: clean install, lint, full build and tests, then upload and deploy `out/`
-- Current state: not pushed and GitHub Pages not enabled; no preview exists yet
+- Current state: published and anonymously accessible; source commit `5e4a5be`
 
 ## Gate boundary
 
-Enabling GitHub Pages changes remote repository settings and publishing the
-workflow creates a public deployment. Both actions require Gate 4 approval.
+Gate 4 was approved and completed on 12 August 2026. Custom-domain production
+and DNS remain outside this authorization.
 
 Primary documentation reviewed:
 
