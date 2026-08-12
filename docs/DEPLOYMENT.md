@@ -19,12 +19,21 @@ node --test tests
 Publish the contents of `out/` as the site root. No server process, database,
 secret, authentication provider, or persistent storage is required.
 
+For a project path rather than an origin root, set both variables:
+
+```powershell
+$env:NEXT_PUBLIC_SITE_URL = "https://owner.github.io/repository"
+$env:NEXT_PUBLIC_BASE_PATH = "/repository"
+npm run build
+node --test tests
+```
+
 ## GitHub Pages candidate
 
 GitHub Pages is the preferred host because this project exports static files.
-A production workflow should be added only after the repository and hosting
-gates are approved. Configure the workflow to build with the final canonical
-origin and deploy `out/` as the Pages artifact.
+The proposed workflow is prepared in `.github/workflows/pages.yml`, but it must
+not be pushed or enabled until the hosting gate is approved. It builds the
+project-path URL, validates it, and deploys `out/` as the Pages artifact.
 
 ## Alternative hosts
 

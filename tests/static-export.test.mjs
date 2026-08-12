@@ -5,6 +5,20 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 const out = new URL("out/", root);
+const configuredBasePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim();
+const basePath = configuredBasePath
+  ? `/${configuredBasePath.replace(/^\/+|\/+$/g, "")}`
+  : "";
+
+function removeBasePath(pathname) {
+  if (!basePath) return pathname;
+  if (pathname === basePath) return "/";
+  assert.ok(
+    pathname.startsWith(`${basePath}/`),
+    `Root-relative URL must include the configured base path: ${pathname}`,
+  );
+  return pathname.slice(basePath.length);
+}
 
 async function exported(relativePath) {
   return readFile(new URL(relativePath, out), "utf8");
@@ -52,7 +66,7 @@ test("all root-relative links in exported HTML resolve inside the export", async
   );
 
   for (const link of links) {
-    const pathname = link.split(/[?#]/, 1)[0];
+    const pathname = removeBasePath(link.split(/[?#]/, 1)[0]);
     if (pathname.startsWith("/_next/")) {
       await access(new URL(pathname.slice(1), out));
       continue;
@@ -76,9 +90,11 @@ test("all root-relative links in exported HTML resolve inside the export", async
 test("exported pages retain core accessibility safeguards", async () => {
   const home = await exported("index.html");
   const work = await exported("work/food-systems-transformation-archetypes/index.html");
-  const cssFiles = [...home.matchAll(/href="(\/_next\/static\/[^"]+\.css)"/g)];
+  const cssFiles = [...home.matchAll(/href="(\/[^"]*_next\/static\/[^"]+\.css)"/g)];
   const css = (
-    await Promise.all(cssFiles.map((match) => exported(match[1].slice(1))))
+    await Promise.all(
+      cssFiles.map((match) => exported(removeBasePath(match[1]).slice(1))),
+    )
   ).join("\n");
 
   for (const [name, html] of [["home", home], ["work", work]]) {

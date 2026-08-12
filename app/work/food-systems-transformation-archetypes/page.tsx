@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OG_IMAGE_URL, WORK_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Food Systems Transformation Archetypes — Work",
   description:
     "An auditable case study in harmonising longitudinal indicators, validating clustering choices, and interpreting systemic change across 161 national food systems.",
-  alternates: { canonical: "/work/food-systems-transformation-archetypes/" },
+  alternates: { canonical: WORK_URL },
   openGraph: {
     type: "article",
-    url: "/work/food-systems-transformation-archetypes/",
+    url: WORK_URL,
     title: "Food Systems Transformation Archetypes — Work",
     description:
       "An auditable case study in longitudinal indicators, clustering choices, and systemic change across 161 national food systems.",
-    images: ["/og.png"],
+    images: [OG_IMAGE_URL],
   },
 };
 

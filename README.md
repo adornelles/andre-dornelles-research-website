@@ -25,6 +25,8 @@ backend. The generated `out/` directory can be served by any static host.
 - Source-level content-boundary tests plus exported-site route/link tests
 - No runtime environment variables; `NEXT_PUBLIC_SITE_URL` is used only at
   build time to generate canonical URLs, Open Graph URLs, robots, and sitemap
+- Optional build-time `NEXT_PUBLIC_BASE_PATH` support for project hosting such
+  as `https://owner.github.io/repository/`
 
 The historical `.openai/hosting.json` file is retained solely to identify the
 legacy ChatGPT Sites deployment. It is not imported by the build and is not the
@@ -44,8 +46,9 @@ npm run dev
 ```
 
 On macOS or Linux, replace `copy` with `cp`. Set `NEXT_PUBLIC_SITE_URL` to the
-URL being built. For local development, omitting it uses
-`http://localhost:3000`.
+complete deployed site root. Set `NEXT_PUBLIC_BASE_PATH` only when the host
+serves the website below an origin-level subpath. For local development,
+omitting both uses `http://localhost:3000`.
 
 ## Validate and build
 

@@ -47,4 +47,17 @@ Springer and Elsevier DOI destinations, the GitHub profile, the scientific repos
 - CI execution on the declared minimum Node.js version
 - Performance and asset-size measurement against the independent preview
 
+## GitHub Pages path validation
+
+The proposed project-site configuration was also built with:
+
+- `NEXT_PUBLIC_SITE_URL=https://adornelles.github.io/andre-dornelles-research-website`
+- `NEXT_PUBLIC_BASE_PATH=/andre-dornelles-research-website`
+
+The build generated all six static routes and passed lint plus all 8 tests. The
+link-resolution tests verified that root-relative scripts, styles, artwork, CV
+and internal routes carry the project base path while still resolving to the
+corresponding exported files. This is pre-deployment build evidence, not an
+assertion that the remote preview already exists.
+
 The local environment available for this run did not expose the required browser-inspection runtime. Structural and HTTP evidence is therefore recorded separately, without claiming completed visual QA.

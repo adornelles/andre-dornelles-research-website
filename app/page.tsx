@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CV_PATH } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "André Zuanazzi Dornelles, PhD | Data Science & AI Researcher",
@@ -102,7 +103,7 @@ export default function Home() {
             <a href="#publications">Publications</a>
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
-            <a href="/Andre-Zuanazzi-Dornelles-CV-2026.pdf" download>CV ↓</a>
+            <a href={CV_PATH} download>CV ↓</a>
           </div>
         </nav>
 
@@ -430,7 +431,7 @@ export default function Home() {
                 <a href="https://www.linkedin.com/in/azdornelles/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
                 <a href="https://github.com/adornelles/" target="_blank" rel="noreferrer">GitHub ↗</a>
                 <a href="http://lattes.cnpq.br/2912274112813579" target="_blank" rel="noreferrer">Lattes ↗</a>
-                <a href="/Andre-Zuanazzi-Dornelles-CV-2026.pdf" download>CV ↓</a>
+                <a href={CV_PATH} download>CV ↓</a>
               </div>
             </div>
           </div>
