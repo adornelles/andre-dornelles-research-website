@@ -98,12 +98,12 @@ export default function Home() {
           <div>
             <a href="#about">About</a>
             <a href="#research">Research</a>
-            <Link href="/work/food-systems-transformation-archetypes">Work</Link>
-            <a href="#experience">Experience</a>
+            <a href="#work">Featured Work</a>
+            <a href="#methods">Methods &amp; Toolkit</a>
             <a href="#publications">Publications</a>
+            <a href="#experience">Experience</a>
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
-            <a href={CV_PATH} download>CV ↓</a>
           </div>
         </nav>
 
