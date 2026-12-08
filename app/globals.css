@@ -152,7 +152,7 @@ p { line-height: 1.65; }
 .case-kicker { margin: 0 0 2rem; color: var(--aqua); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .case-card h2 { max-width: 900px; margin: 0; font-family: var(--serif); font-size: clamp(2.4rem, 5.5vw, 5.5rem); font-weight: 400; letter-spacing: -.045em; line-height: .98; }
 .case-summary { max-width: 46rem; margin: 2rem 0; color: var(--ink-soft); font-size: 1rem; }
-.case-cta { display: inline-flex; align-items: center; gap: .8rem; color: var(--aqua); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }
+.case-cta { display: inline-flex; align-items: center; gap: .8rem; min-height: 3rem; padding: .8rem 1.35rem; color: var(--aqua); background: rgba(116,215,208,.08); border: 1px solid rgba(116,215,208,.6); font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }
 .case-cta span { font-size: 1.2rem; }
 .case-evidence { display: grid; border-top: 1px solid var(--line); }
 .case-evidence > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.35rem 1.5rem; border-bottom: 1px solid var(--line); }
@@ -354,7 +354,8 @@ a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; border-ra
   nav a, .text-link, .contact-links a, footer a, .publication > a, .case-cta, .button, .source-list a { transition: opacity .2s ease, color .2s ease, background .2s ease, transform .2s ease; }
   nav a:hover, .text-link:hover, .contact-links a:hover, footer a:hover { opacity: .65; }
   .publication > a:hover { color: white; background: var(--teal); transform: translate(2px,-2px); }
-  .case-cta:hover, .source-list a:hover { color: var(--white); transform: translateX(.2rem); }
+  .source-list a:hover { color: var(--white); transform: translateX(.2rem); }
+  .case-cta:hover { color: var(--black); background: var(--aqua); border-color: var(--aqua); }
   .button:hover { color: var(--black); background: var(--white); border-color: var(--white); }
 }
 
