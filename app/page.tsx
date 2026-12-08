@@ -198,6 +198,28 @@ export default function Home() {
               <div><strong>36</strong><span>metrics acquired</span></div>
             </div>
           </article>
+          <article className="case-card">
+            <div className="case-card-main">
+              <p className="case-kicker">Social-ecological systems · Literature analysis · Conceptual synthesis</p>
+              <h2>
+                Lock-in as a Bridging Concept for Undesirable Resilience
+              </h2>
+              <p className="case-summary">
+                A cross-disciplinary literature analysis that turned ten
+                synonyms for undesirable resilience into a shared entry point,
+                with lock-in as the bridging concept.
+              </p>
+              <Link className="case-cta" href="/work/undesirable-resilience-bridging-concept">
+                View the case <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="case-evidence" aria-label="Case evidence summary">
+              <div><strong>10</strong><span>synonyms compared</span></div>
+              <div><strong>2</strong><span>databases · Web of Science & Scopus</span></div>
+              <div><strong>9</strong><span>disciplines held equal</span></div>
+              <div><strong>1,697</strong><span>“lock-in” papers · 2000–2018</span></div>
+            </div>
+          </article>
         </section>
 
         <section className="section methods" id="methods" aria-labelledby="methods-title">

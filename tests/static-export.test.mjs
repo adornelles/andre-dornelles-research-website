@@ -31,9 +31,11 @@ test("static export contains every public route and discovery file", async () =>
     "robots.txt",
     "sitemap.xml",
     "work/food-systems-transformation-archetypes/index.html",
+    "work/undesirable-resilience-bridging-concept/index.html",
     "Andre-Zuanazzi-Dornelles-CV-2026.pdf",
     "hero-theme2-v2.png",
     "og.png",
+    "leipzig-workshop.jpg",
   ]) {
     await access(new URL(path, out));
   }
@@ -42,21 +44,30 @@ test("static export contains every public route and discovery file", async () =>
 test("exported pages preserve Work, evidence boundaries, metadata and anonymous compatibility", async () => {
   const home = await exported("index.html");
   const work = await exported("work/food-systems-transformation-archetypes/index.html");
+  const bridging = await exported(
+    "work/undesirable-resilience-bridging-concept/index.html",
+  );
 
   assert.match(home, /Featured work/);
   assert.match(home, /work\/food-systems-transformation-archetypes/);
+  assert.match(home, /work\/undesirable-resilience-bridging-concept/);
   assert.match(home, /Andre-Zuanazzi-Dornelles-CV-2026\.pdf/);
   assert.match(work, /5 structure metrics/);
   assert.match(work, /not causal effects/);
   assert.match(work, /FoodSystemsTransformationArchetypes/);
   assert.match(work, /rel="canonical"/);
-  assert.doesNotMatch(`${home}${work}`, /signin-with-chatgpt|oai-authenticated-user/i);
+  assert.match(bridging, /Lock-in as a bridging concept/);
+  assert.match(bridging, /1,697/);
+  assert.match(bridging, /10\.1017\/sus\.2020\.15/);
+  assert.match(bridging, /rel="canonical"/);
+  assert.doesNotMatch(`${home}${work}${bridging}`, /signin-with-chatgpt|oai-authenticated-user/i);
 });
 
 test("all root-relative links in exported HTML resolve inside the export", async () => {
   const pages = [
     await exported("index.html"),
     await exported("work/food-systems-transformation-archetypes/index.html"),
+    await exported("work/undesirable-resilience-bridging-concept/index.html"),
     await exported("404.html"),
   ];
   const links = new Set(
@@ -90,6 +101,9 @@ test("all root-relative links in exported HTML resolve inside the export", async
 test("exported pages retain core accessibility safeguards", async () => {
   const home = await exported("index.html");
   const work = await exported("work/food-systems-transformation-archetypes/index.html");
+  const bridging = await exported(
+    "work/undesirable-resilience-bridging-concept/index.html",
+  );
   const cssFiles = [...home.matchAll(/href="(\/[^"]*_next\/static\/[^"]+\.css)"/g)];
   const css = (
     await Promise.all(
@@ -97,7 +111,11 @@ test("exported pages retain core accessibility safeguards", async () => {
     )
   ).join("\n");
 
-  for (const [name, html] of [["home", home], ["work", work]]) {
+  for (const [name, html] of [
+    ["home", home],
+    ["work", work],
+    ["bridging", bridging],
+  ]) {
     assert.equal((html.match(/<h1\b/g) || []).length, 1, `${name}: one h1`);
     assert.match(html, /class="skip-link"/);
     assert.match(html, /<main\b/);

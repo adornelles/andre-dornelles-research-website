@@ -14,6 +14,9 @@ backend. The generated `out/` directory can be served by any static host.
   publications, education, professional service, contact, and CV download.
 - `/work/food-systems-transformation-archetypes/` — an auditable case study of
   the published food-systems transformation archetypes research.
+- `/work/undesirable-resilience-bridging-concept/` — a conceptual synthesis
+  case study of the published bridging-concept paper on undesirable
+  resilience in social-ecological systems.
 - `/robots.txt` and `/sitemap.xml` — generated discovery metadata.
 - `/404.html` — static not-found page.
 
@@ -111,7 +114,7 @@ Dependencies retain their own licences.
 
 ## Known limitations
 
-- The portfolio currently has one detailed Work case.
+- The portfolio currently has two detailed Work cases.
 - The social image and hero artwork do not yet carry a separate reuse licence.
 - External-link availability is checked during release validation rather than
   made a blocking unit test, to avoid failures caused by third-party downtime.
