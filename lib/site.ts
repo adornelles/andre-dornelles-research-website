@@ -16,6 +16,9 @@ export function withBasePath(path: string) {
 
 export const WORK_PATH = "/work/food-systems-transformation-archetypes";
 export const WORK_URL = `${SITE_URL}${WORK_PATH}`;
+export const BRIDGING_WORK_PATH =
+  "/work/undesirable-resilience-bridging-concept";
+export const BRIDGING_WORK_URL = `${SITE_URL}${BRIDGING_WORK_PATH}`;
 export const CV_PATH = withBasePath("/Andre-Zuanazzi-Dornelles-CV-2026.pdf");
 export const HERO_IMAGE_PATH = withBasePath("/hero-theme2-v2.png");
 export const OG_IMAGE_URL = `${SITE_URL}/og.png`;
